@@ -1,24 +1,36 @@
-import logo from './logo.svg';
-import './App.css';
+import clsx from 'clsx';
+import React, {useEffect, useState} from 'react';
 
-function App() {
+export function App(
+    props
+) {
+  const [state, setState] = useState(0);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+      <div className={clsx('', props.className)}>
+        <div onClick={() => setState(state + 1)}>App</div>
+        <Child state={state} />
+      </div>
+  );
+}
+
+function Child(
+    props
+) {
+  const {
+    state: propState
+  } = props;
+
+  if (propState % 2 === 0) {
+      // eslint-disable-next-line react-hooks/rules-of-hooks
+      useEffect(() => {
+          console.log('hello wrold')
+      }, []);
+  }
+  return (
+      <div className={clsx('', props.className)}>
+        Child
+      </div>
   );
 }
 
